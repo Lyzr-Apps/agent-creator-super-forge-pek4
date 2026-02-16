@@ -1,0 +1,96 @@
+{
+  "agent_name": "Content Orchestrator",
+  "agent_id": "69935a7296cbde6a643c09da",
+  "description": "Coordinates content writing and SEO optimization workflows, routes briefs to sub-agents, and aggregates final SEO-optimized content for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "title": "string",
+    "content_type": "string",
+    "content_body": "string",
+    "meta_description": "string",
+    "key_sections": [
+      {
+        "heading": "string",
+        "content": "string"
+      }
+    ],
+    "call_to_action": "string",
+    "word_count": "number",
+    "seo_score": "number",
+    "readability_grade": "string",
+    "keyword_analysis": {
+      "primary_keywords": [
+        {
+          "keyword": "string",
+          "relevance": "string"
+        }
+      ],
+      "secondary_keywords": [
+        {
+          "keyword": "string",
+          "relevance": "string"
+        }
+      ],
+      "keyword_density": "string"
+    },
+    "heading_structure": [
+      {
+        "tag": "string",
+        "suggestion": "string"
+      }
+    ],
+    "improvements": [
+      {
+        "area": "string",
+        "recommendation": "string",
+        "priority": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "title": "sample string",
+    "content_type": "sample string",
+    "content_body": "sample string",
+    "meta_description": "sample string",
+    "key_sections": [
+      {
+        "heading": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "call_to_action": "sample string",
+    "word_count": 0,
+    "seo_score": 0,
+    "readability_grade": "sample string",
+    "keyword_analysis": {
+      "primary_keywords": [
+        {
+          "keyword": "sample string",
+          "relevance": "sample string"
+        }
+      ],
+      "secondary_keywords": [
+        {
+          "keyword": "sample string",
+          "relevance": "sample string"
+        }
+      ],
+      "keyword_density": "sample string"
+    },
+    "heading_structure": [
+      {
+        "tag": "sample string",
+        "suggestion": "sample string"
+      }
+    ],
+    "improvements": [
+      {
+        "area": "sample string",
+        "recommendation": "sample string",
+        "priority": "sample string"
+      }
+    ]
+  }
+}

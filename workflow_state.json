@@ -1,0 +1,71 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Marketing Brief", "nodeCategory": "input"},
+      {"id": "content_orchestrator", "type": "Agent", "label": "Content Orchestrator", "nodeCategory": "agent"},
+      {"id": "content_writer", "type": "Agent", "label": "Content Writer Agent", "nodeCategory": "agent"},
+      {"id": "seo_analyst", "type": "Agent", "label": "SEO Analyst Agent", "nodeCategory": "agent"},
+      {"id": "visual_asset", "type": "Agent", "label": "Visual Asset Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Final Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "content_orchestrator"},
+      {"source": "content_orchestrator", "target": "content_writer"},
+      {"source": "content_orchestrator", "target": "seo_analyst"},
+      {"source": "content_orchestrator", "target": "output_node"},
+      {"source": "input_node", "target": "visual_asset"},
+      {"source": "visual_asset", "target": "output_node"}
+    ]
+  },
+  "agents": {
+    "content_writer": {
+      "agent_id": "69935a55865ba709e42ce343",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/content_writer_agent_response.json"
+    },
+    "seo_analyst": {
+      "agent_id": "69935a4796cbde6a643c09d6",
+      "name": "SEO Analyst Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "capabilities": ["text", "real-time-search"],
+      "response_schema_file": "response_schemas/seo_analyst_agent_response.json"
+    },
+    "content_orchestrator": {
+      "agent_id": "69935a7296cbde6a643c09da",
+      "name": "Content Orchestrator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": ["text", "orchestration"],
+      "managed_agents": [
+        {"id": "69935a55865ba709e42ce343", "name": "Content Writer Agent"},
+        {"id": "69935a4796cbde6a643c09d6", "name": "SEO Analyst Agent"}
+      ],
+      "response_schema_file": "response_schemas/content_orchestrator_response.json"
+    },
+    "visual_asset": {
+      "agent_id": "69935a72d86eaae2873ad319",
+      "name": "Visual Asset Agent",
+      "type": "independent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "capabilities": ["image"],
+      "image_output_config": {"model": "gemini/gemini-3-pro-image-preview"},
+      "response_schema_file": "response_schemas/visual_asset_agent_response.json"
+    }
+  }
+}

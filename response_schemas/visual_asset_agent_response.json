@@ -1,0 +1,30 @@
+{
+  "agent_name": "Visual Asset Agent",
+  "agent_id": "69935a72d86eaae2873ad319",
+  "description": "Generates marketing graphics including blog hero images, social media visuals, and email banners based on content context and user specifications",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "graphic_type": "string",
+    "description": "string",
+    "style_applied": "string",
+    "dimensions": "string",
+    "usage_suggestions": "string"
+  },
+  "example_response": {
+    "graphic_type": "sample string",
+    "description": "sample string",
+    "style_applied": "sample string",
+    "dimensions": "sample string",
+    "usage_suggestions": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}
